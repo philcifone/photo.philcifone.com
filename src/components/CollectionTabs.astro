@@ -1,0 +1,135 @@
+---
+/**
+ * CollectionTabs Component
+ * Collection filter buttons with photo counts
+ *
+ * Uses client-side filtering for instant switching without page refreshes
+ */
+
+interface Collection {
+	id: string | undefined;
+	name: string;
+	count: number;
+}
+
+interface Props {
+	collections: Collection[];
+	activeCollection?: string;
+}
+
+const { collections, activeCollection } = Astro.props;
+---
+
+<div class="flex flex-wrap gap-3 mb-10 font-mono">
+	{
+		collections.map((collection) => {
+			const isActive = collection.id === activeCollection;
+			return (
+				<button
+					type="button"
+					class="collection-btn relative inline-flex items-center px-4 py-2 text-base md:text-lg
+							bg-gb-bg1 text-gb-fg overflow-hidden cursor-pointer
+							shadow-[4px_4px_0_rgba(0,0,0,0.8)]"
+					data-collection={collection.id || ''}
+					data-name={collection.name}
+					data-active={isActive ? 'true' : 'false'}
+					aria-pressed={isActive ? 'true' : 'false'}
+				>
+					<span class="btn-bg absolute inset-0 bg-gb-green" aria-hidden="true" />
+					<span class="relative z-10">
+						<span class="btn-marker" aria-hidden="true">
+							&gt;
+						</span>
+						{collection.name}
+						<span class="btn-count">[{collection.count}]</span>
+					</span>
+				</button>
+			);
+		})
+	}
+</div>
+
+<script>
+	import { filterGalleryByCollection } from '../scripts/photo-grid';
+
+	document.addEventListener('DOMContentLoaded', () => {
+		const btns = document.querySelectorAll<HTMLElement>('.collection-btn');
+		const roll = document.getElementById('gallery-roll');
+		const count = document.getElementById('gallery-count');
+
+		const select = (collectionId: string) => {
+			btns.forEach((b) => {
+				const isCurrentBtn = (b.dataset.collection || '') === collectionId;
+				b.dataset.active = String(isCurrentBtn);
+				b.setAttribute('aria-pressed', String(isCurrentBtn));
+				if (isCurrentBtn && roll) roll.textContent = b.dataset.name || '';
+			});
+
+			const visible = filterGalleryByCollection(collectionId);
+			if (count) count.textContent = String(visible);
+		};
+
+		btns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const collectionId = btn.dataset.collection || '';
+				select(collectionId);
+				// Keep the filter linkable as #gallery/<id>
+				history.replaceState(null, '', collectionId ? `#gallery/${collectionId}` : '#gallery');
+			});
+		});
+
+		// #gallery/<id> (hero folder links, shared URLs) opens the gallery on that collection
+		const selectFromHash = () => {
+			const match = location.hash.match(/^#gallery\/(.+)$/);
+			const collectionId = match ? decodeURIComponent(match[1]) : '';
+			if (!collectionId || !document.querySelector(`.collection-btn[data-collection="${CSS.escape(collectionId)}"]`)) return;
+			select(collectionId);
+			document.getElementById('gallery')?.scrollIntoView();
+		};
+
+		selectFromHash();
+		window.addEventListener('hashchange', selectFromHash);
+	});
+</script>
+
+<style>
+	.btn-bg {
+		transform: translateX(-101%);
+		transition: transform 400ms ease-out;
+	}
+
+	.collection-btn:hover .btn-bg,
+	.collection-btn[data-active='true'] .btn-bg {
+		transform: translateX(0);
+	}
+
+	.collection-btn:hover,
+	.collection-btn[data-active='true'] {
+		color: var(--gb-bg);
+	}
+
+	.btn-count {
+		color: var(--gb-gray);
+	}
+
+	.collection-btn:hover .btn-count,
+	.collection-btn[data-active='true'] .btn-count {
+		color: inherit;
+		opacity: 0.75;
+	}
+
+	/* Only the active filter shows the > marker */
+	.btn-marker {
+		display: none;
+	}
+
+	.collection-btn[data-active='true'] .btn-marker {
+		display: inline;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.btn-bg {
+			transition: none;
+		}
+	}
+</style>

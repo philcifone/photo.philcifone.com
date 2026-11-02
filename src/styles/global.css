@@ -1,0 +1,81 @@
+@import '@fontsource/young-serif';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+
+@config "../../tailwind.config";
+
+@layer base {
+	:root {
+		--gb-bg: #282828;
+		--gb-bg1: #3c3836;
+		--gb-fg: #ebdbb2;
+		--gb-green: #98971a;
+		--gb-green-bright: #b8bb26;
+		--gb-gray: #928374;
+		--gb-yellow: #d79921;
+		color-scheme: dark;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 3rem;
+	}
+
+	body {
+		background-color: var(--gb-bg);
+		color: var(--gb-fg);
+		font-family: 'Young Serif', serif;
+		/* Better font rendering */
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: 'Young Serif', serif;
+		font-weight: 400;
+	}
+
+	#logo {
+		font-family: 'Young Serif', serif;
+		font-weight: 400;
+	}
+
+	::selection {
+		background-color: var(--gb-green);
+		color: var(--gb-bg);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--gb-yellow);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+}
+
+@layer components {
+	.container-custom {
+		@apply max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8;
+	}
+
+	/* Small letterspaced caps for labels, counters and captions (like the print along the edge of 35mm film) */
+	.edge-print {
+		font-family: 'Courier Prime', 'Courier New', monospace;
+		font-size: 0.75rem;
+		line-height: 1.25rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--gb-yellow);
+	}
+}

@@ -1,0 +1,21 @@
+---
+import siteConfig from '../../site.config.mjs';
+import SocialIcon from './SocialIcon.astro';
+
+const year = new Date().getFullYear();
+const owner = siteConfig.owner;
+const socialLinks = siteConfig.socialLinks;
+---
+
+<footer class="relative z-10 mt-auto font-mono bg-gb-bg border-t border-black/50">
+	<div class="container-custom py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+		<div class="text-gb-gray">
+			© {year}
+			{owner}. All rights reserved.
+		</div>
+
+		<div class="flex space-x-6">
+			{socialLinks.map((socialLink) => <SocialIcon socialLink={socialLink} />)}
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,1029 @@
+collections:
+  - id: in-transit
+    name: In Transit
+  - id: keystone-dreams
+    name: Keystone Dreams
+  - id: live
+    name: Live
+  - id: night
+    name: Night
+  - id: oteote
+    name: On The Edge of The Earth
+  - id: people
+    name: People
+  - id: street
+    name: Street
+images:
+  # In Transit (20 images)
+  - path: in-transit/18A_0465_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/20A_1094_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/B1061-2-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/C1014_S005-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/C1035_S003-5.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/C10xx-x-x.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/NYC-0205.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/NYC-0264.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/NYC-7244.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/NYC-9053.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/NYC-9084.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/NYC-9117.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/NYC-9611.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/PHL-0116.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/PHL-2149.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/PHL-3265.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/PHL-3410.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/PHL-6108.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/_3A_1049_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+  - path: in-transit/_3A_1077_R.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [in-transit]
+
+  # Keystone Dreams (20 images)
+  - path: keystone-dreams/MB1019-3-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MB1025-1-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MB1036-1-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MB1039-2-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MB1040-1-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MC1001-4-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MC1019-4-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MC1019-4-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MC1036-3-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MC1037-4-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/MC1039-1-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN5.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN6.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN7.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN8.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+  - path: keystone-dreams/PENN9.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [keystone-dreams]
+
+  # Live (15 images)
+  - path: live/17A_1091_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/BISCO1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/BISCO2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/BISCO3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/PHISH-4774.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/THAM1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_12_1117_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_15_1120_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_24_0593_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_8A_0455_e.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_MG_3388.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_MG_4069.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_MG_4192.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_MG_6327.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+  - path: live/_MG_6532.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [live]
+
+  # Night (44 images)
+  - path: night/15661335250_ff4d58bff1_6k.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/15822863016_05764dfef0_6k.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/32177895707_9cebd2132b_o.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/32177906877_5077a99f12_o.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/45987661222_ae6ebf2f0c_o.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/47119925631_5e936c18b0_o.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/B1041-3-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MB1024-1-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1002-2-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1002-2-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1003-1-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1007-2-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1007-3-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1010-1-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1021-2-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1028-4-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/MC1033-4-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-0171.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-2882.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-3612.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-3634.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-4457.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-4472.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-4482.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-4492.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-4503.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-4511.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-6577.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-6586.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-6591.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-7847.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-8196.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-8548.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-8910.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-8923.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-9342.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/NIGHT-9436.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/VB1012-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/VB1013-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/VB1016-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/VB1019-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+  - path: night/VB1024-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [night]
+
+  # Oteote (35 images)
+  - path: oteote/BERLINMD-7511.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7580.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7678.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7687.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7709.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7749.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7783.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7789.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7812.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7922.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7941.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-7943.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8093.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8140.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8183.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8253.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8264.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8317.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8795.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8796.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8847.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8917.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-8937.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9132.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9138.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9326.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9388.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9402.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9419.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9431.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9444.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9463.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9488.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9553.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+  - path: oteote/BERLINMD-9581.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [oteote]
+
+  # People (28 images)
+  - path: people/AMANDA1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/AMANDA2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/AUGUSTYN1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/AUGUSTYN2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/A_CJ-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/AugustynFinals-10.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/JAMIE&AUTUMN1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/JAMIE&AUTUMN2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/JAMIE-7825.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/LaRue-6862.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/LaRue-7155.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/MB1034-1-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/MB1050-3-1-LR.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/MLAC1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/MLAC2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/MLAC3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/MLAC4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/Madeline&Josh-9753.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/Madeline&Josh-9950-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/SIEMENSPRIDE-28.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/SIEMENSPRIDE-33.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/SIEMENSPRIDE-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/SIS&FAM1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/SIS&FAM2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/Sis+and+Fam_3749.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/Tina&Arthur-8716.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+  - path: people/Tina&Arthur-9010.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [people]
+
+  # Street (44 images)
+  - path: street/B1040-4-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1057-3-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1061-2-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1066-1-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1084-7-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1091-5-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1093-1-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1112-7-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1114-5-1-A.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1114-5-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1129-1-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1134-3-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1134-4-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1152-6-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1153–4-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1156-2-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1168-2-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1168-2-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1182-6-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1184-1-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1185-3-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1185-3-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1188-7-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1204-5-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1225-4-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1235-7-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1236-3-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1252-7-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1258-1-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1267-3-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1270-7-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1277-1-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1289-4-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1294-2-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1297-1-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1306-3-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1308-4-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1325-3-4.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1333-3-3.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1348-5-2.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]
+  - path: street/B1349-1-1.webp
+    meta:
+      title: ""
+      description: ""
+      collections: [street]

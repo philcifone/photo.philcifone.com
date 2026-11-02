@@ -1,0 +1,36 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Panel from '../components/Panel.astro';
+
+const base = import.meta.env.BASE_URL;
+const toPath = (path: string) => base === '/' ? path : `${base}${path}`;
+---
+
+<MainLayout title="Not found">
+	<section class="relative min-h-screen flex items-center py-28">
+		<div class="container-custom w-full">
+			<Panel nudge={false} class="max-w-3xl mx-auto" bodyClass="text-lg md:text-xl">
+				<h1 class="mb-4 text-4xl md:text-6xl text-gb-green">Page not found</h1>
+				<p class="mb-8">
+					There's nothing at <code class="missing-path font-mono text-gb-yellow break-all">this address</code>.
+				</p>
+				<ul class="flex flex-wrap gap-x-8 gap-y-2 font-mono text-base md:text-lg">
+					<li>
+						<a href={toPath('/')} class="text-gb-green-bright underline underline-offset-4 hover:bg-gb-green hover:text-gb-bg">Home ▸</a>
+					</li>
+					<li>
+						<a href={toPath('/#gallery')} class="text-gb-green-bright underline underline-offset-4 hover:bg-gb-green hover:text-gb-bg">Gallery ▸</a>
+					</li>
+				</ul>
+			</Panel>
+		</div>
+	</section>
+</MainLayout>
+
+<script>
+	// The page is prerendered, so fill in the path that was actually requested
+	const path = decodeURIComponent(window.location.pathname).replace(/\/$/, '') || '/';
+	document.querySelectorAll('.missing-path').forEach((el) => {
+		el.textContent = path;
+	});
+</script>

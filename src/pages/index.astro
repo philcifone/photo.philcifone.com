@@ -1,0 +1,19 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import LandingHero from '../components/LandingHero-1.astro';
+import Gallery from '../components/Gallery.astro';
+import { getCollections, getImages } from '../data/imageStore';
+
+const collections = await getCollections();
+const images = await getImages({});
+---
+
+<MainLayout>
+	<!-- Hero: renders its own section and background photo -->
+	<LandingHero collections={collections} images={images} />
+
+	<!-- Gallery Section -->
+	<section id="gallery" class="relative bg-gb-bg py-16 md:py-24 border-t border-black/50">
+		<Gallery collections={collections} images={images} />
+	</section>
+</MainLayout>

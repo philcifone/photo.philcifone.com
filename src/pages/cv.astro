@@ -1,0 +1,80 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Panel from '../components/Panel.astro';
+
+const base = import.meta.env.BASE_URL;
+const toPath = (path: string) => base === '/' ? path : `${base}${path}`;
+
+const exhibitions = [
+	{ year: "2024", event: "State Museum of Pennsylvania, Art of the State 2024, Harrisburg, PA", note: "(juried show & awarded first place in photography category)" },
+	{ year: "2021", event: "Processing 2020, The Halide Project, Philadelphia, PA" },
+	{ year: "2019", event: "Members Exhibition, Philadelphia Photo Arts Center, Philadelphia, PA" },
+	{ year: "2017", event: "The Heart is a Lonely Hunter, Robert P. Larsen Gallery, Concord, NH" },
+	{ year: "2015", event: "NHIA Senior BFA Exhibition, Roger Williams Gallery, Manchester, NH" },
+	{ year: "2014", event: "Eye on Professional Artists, Eye Gallery, Manchester, NH" },
+	{ year: "2014", event: "Self Portrait, Verge Gallery, Manchester, NH", note: "(Awarded Second Place)" }
+];
+
+const publications = [
+	{ year: "2021", title: "Everything is Narrative, by Subjectively Objective" },
+	{ year: "2021", title: "Backblaze Customer Story with SM Studios" },
+	{ year: "2021", title: "Stories and Dreams with SM Studios", note: "(Publication Acknowledgement)" },
+	{ year: "2020", title: "In Search of Elsewhere with SM Studios", note: "(Publication Acknowledgement)" },
+	{ year: "2019", title: "Animals with SM Studios", note: "(Publication Acknowledgement)" },
+	{ year: "2018", title: "A Life in Pictures with SM Studios", note: "(Publication Acknowledgement)" },
+	{ year: "2015", title: "Ayris Magazine, Manchester, NH" },
+	{ year: "2014", title: "Ayris Magazine, Manchester, NH" }
+];
+---
+
+<MainLayout title="CV">
+	<!-- Fixed Background Image -->
+	<div
+		class="fixed inset-0 z-0"
+		style={{
+			backgroundImage: `url(${toPath('/images/MC1007-2-2.webp')})`,
+			backgroundSize: 'cover',
+			backgroundPosition: 'center',
+			backgroundRepeat: 'no-repeat',
+			opacity: 0.8,
+		}}
+	>
+	</div>
+
+	<section class="relative min-h-screen py-28 md:py-32">
+		<!-- Content -->
+		<div class="container-custom relative z-10">
+			<div class="max-w-6xl mx-auto">
+				<!-- Page Title -->
+				<Panel class="inline-block mb-12" bodyClass="!py-4">
+					<h1 class="text-3xl md:text-5xl text-gb-green">Exhibitions & Publications</h1>
+				</Panel>
+
+				<!-- Two Column Layout -->
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:items-start">
+					{
+						[
+							{ heading: 'Exhibitions', items: exhibitions.map((item) => ({ ...item, text: item.event })) },
+							{ heading: 'Publications', items: publications.map((item) => ({ ...item, text: item.title })) },
+						].map((section) => (
+							<Panel>
+								<h2 class="text-3xl mb-6 text-gb-green">{section.heading}</h2>
+								<ul class="space-y-4">
+									{section.items.map((item) => (
+										<li class="grid grid-cols-[3.5rem_1fr] gap-3 text-lg leading-snug">
+											<span class="font-mono text-gb-yellow pt-px">{item.year}</span>
+											<span>
+												{item.text}
+												{item.note && <span class="block font-mono text-base text-gb-gray mt-1">{item.note}</span>}
+											</span>
+										</li>
+									))}
+								</ul>
+							</Panel>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+</MainLayout>

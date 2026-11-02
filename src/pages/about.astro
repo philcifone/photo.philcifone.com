@@ -1,0 +1,63 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Panel from '../components/Panel.astro';
+import { Content as AboutPage } from '../content/about.md';
+import siteConfig from '../../site.config.mjs';
+
+const profileImage = siteConfig.profileImage;
+const base = import.meta.env.BASE_URL;
+const toPath = (path: string) => base === '/' ? path : `${base}${path}`;
+---
+
+<MainLayout title="About">
+	<!-- Fixed Background Image -->
+	<div
+		class="fixed inset-0 z-0"
+		style={{
+			backgroundImage: `url(${toPath('/images/NIGHT-6586.webp')})`,
+			backgroundSize: 'cover',
+			backgroundPosition: 'center',
+			backgroundRepeat: 'no-repeat',
+			opacity: 0.8,
+		}}
+	>
+	</div>
+
+	<section class="relative min-h-screen py-28 md:py-32">
+		<!-- Content -->
+		<div class="container-custom relative z-10">
+			<div class="max-w-6xl mx-auto">
+				<!-- Page Title -->
+				<Panel class="inline-block mb-12" bodyClass="!py-4">
+					<h1 class="text-3xl md:text-5xl text-gb-green">About</h1>
+				</Panel>
+
+				<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
+					<!-- Profile Image Column -->
+					<Panel class="lg:col-span-1 max-w-md" bodyClass="!p-0">
+						<img
+							src={toPath(`/images/${profileImage}`)}
+							alt={`Portrait of ${siteConfig.owner}`}
+							class="block w-full h-auto object-cover"
+							width="600"
+							height="600"
+						/>
+					</Panel>
+
+					<!-- Bio Content Column -->
+					<Panel class="lg:col-span-2">
+						<div class="about-body max-w-[65ch] text-lg md:text-xl leading-relaxed text-gb-fg">
+							<AboutPage />
+						</div>
+					</Panel>
+				</div>
+			</div>
+		</div>
+	</section>
+</MainLayout>
+
+<style>
+	.about-body :global(p + p) {
+		margin-top: 1em;
+	}
+</style>

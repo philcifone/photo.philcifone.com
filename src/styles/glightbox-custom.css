@@ -1,0 +1,78 @@
+/* Override GLightbox default object-fit: cover to show full images */
+.glightbox-container .gslide-image img {
+	object-fit: contain;
+	max-height: 90vh;
+	max-width: 90vw;
+}
+
+/* Ensure images with descriptions don't overflow */
+.glightbox-container .desc-bottom .gslide-image img,
+.glightbox-container .desc-top .gslide-image img {
+	max-height: 80vh;
+}
+
+/* Center the slide content */
+.glightbox-container .gslide {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Gruvbox overlay */
+.glightbox-container .goverlay {
+	background: rgba(29, 32, 33, 0.96);
+}
+
+/* Caption: file path in mono, styled as a status line */
+.glightbox-clean .gslide-description {
+	background: var(--gb-bg);
+}
+
+.glightbox-clean .gdesc-inner {
+	padding: 0.5rem 0.875rem;
+}
+
+.glightbox-clean .gslide-title {
+	margin: 0;
+	font-family: 'Courier Prime', 'Courier New', monospace;
+	font-size: 0.875rem;
+	font-weight: 400;
+	color: var(--gb-fg);
+}
+
+.glightbox-clean .gslide-desc {
+	margin-top: 0.25rem;
+	font-family: 'Young Serif', serif;
+	color: var(--gb-gray);
+}
+
+/* Slide counter, e.g. 07/42 */
+.glightbox-container .gcounter {
+	position: absolute;
+	top: 1.25rem;
+	left: 1.25rem;
+	z-index: 9999;
+	font-family: 'Courier Prime', 'Courier New', monospace;
+	font-size: 1rem;
+	color: var(--gb-yellow);
+}
+
+.glightbox-clean .gclose,
+.glightbox-clean .gnext,
+.glightbox-clean .gprev {
+	background-color: rgba(60, 56, 54, 0.8);
+	border-radius: 0;
+}
+
+.glightbox-clean .gclose:hover,
+.glightbox-clean .gnext:hover,
+.glightbox-clean .gprev:hover {
+	background-color: var(--gb-green);
+}
+
+/* Limit maximum zoom to prevent excessive detail viewing */
+/* GLightbox default maxScale is 4.5x - we're limiting to ~2x viewport */
+.glightbox-container .zoomed .gslide-image img {
+	max-width: 200vw !important;
+	max-height: 200vh !important;
+}

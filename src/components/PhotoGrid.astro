@@ -1,0 +1,64 @@
+---
+import 'glightbox/dist/css/glightbox.css';
+import '../styles/glightbox-custom.css';
+import { Image } from 'astro:assets';
+import type { Image as ImageType } from '../data/galleryData';
+
+interface Props {
+	images: ImageType[];
+}
+
+const { images } = Astro.props;
+
+// GLightbox reads "title: …; description: …"; titles are empty for now, so fall back to the file path
+const lightboxData = (image: ImageType) =>
+	[`title: ${image.title || image.path}`, image.description && `description: ${image.description}`]
+		.filter(Boolean)
+		.join('; ');
+
+// Caption: the file name without folder or extension, e.g. 18A_0465_e (often the negative and frame number)
+const frameName = (path: string) => path.split('/').pop()!.replace(/\.[^.]+$/, '');
+---
+
+<section
+	id="photo-grid"
+	class="w-full mx-auto columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3 md:gap-4"
+>
+	{
+		images.map((image) => (
+			<a
+				href={image.src.src}
+				class="photo-item glightbox group relative block mb-3 md:mb-4 break-inside-avoid overflow-hidden"
+				data-gallery="gallery1"
+				data-type="image"
+				data-collections={image.collections?.join(',') || ''}
+				data-glightbox={lightboxData(image)}
+			>
+				<Image
+					src={image.src}
+					quality={75}
+					format="webp"
+					widths={[400, 800, 1200]}
+					sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+					width={image.src.width}
+					height={image.src.height}
+					loading="lazy"
+					class="w-full h-auto"
+					alt={image.title || `Photograph ${image.path}`}
+				/>
+				<span
+					class="tile-caption edge-print !text-gb-fg pointer-events-none absolute inset-x-0 bottom-0 px-3 py-1.5
+							bg-[#161514]/90 truncate translate-y-full transition-transform duration-200
+							group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+					aria-hidden="true"
+				>
+					<span class="text-gb-yellow">▸</span> {frameName(image.path)}
+				</span>
+			</a>
+		))
+	}
+</section>
+
+<script>
+	import '../scripts/photo-grid';
+</script>

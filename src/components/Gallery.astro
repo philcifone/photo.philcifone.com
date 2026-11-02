@@ -1,0 +1,40 @@
+---
+/**
+ * Gallery Component
+ * Edge-print counter + collection filters + photo grid
+ */
+import CollectionTabs from './CollectionTabs.astro';
+import PhotoGrid from './PhotoGrid.astro';
+import type { Collection, Image } from '../data/galleryData';
+
+interface Props {
+	collections: Collection[];
+	images: Image[];
+	activeCollection?: string;
+}
+
+const { collections, images, activeCollection } = Astro.props;
+
+const tabs = [
+	{ id: undefined, name: 'All', count: images.length },
+	...collections.map((collection) => ({
+		id: collection.id,
+		name: collection.name,
+		count: images.filter((image) => image.collections.includes(collection.id)).length,
+	})),
+];
+const initial = tabs.find((tab) => tab.id === activeCollection) ?? tabs[0];
+---
+
+<div class="container-custom">
+	<h2 class="sr-only">Gallery</h2>
+	<p class="edge-print !text-sm md:!text-base mb-6" aria-live="polite">
+		▸ <span id="gallery-roll">{initial.name}</span>
+		<span class="text-gb-gray">·</span>
+		<span id="gallery-count">{initial.count}</span> frames
+	</p>
+
+	<CollectionTabs collections={tabs} activeCollection={activeCollection} />
+
+	<PhotoGrid images={images} />
+</div>

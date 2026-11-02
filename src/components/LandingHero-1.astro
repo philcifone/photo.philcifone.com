@@ -1,0 +1,408 @@
+---
+import siteConfig from '../../site.config.mjs';
+import Panel from './Panel.astro';
+import type { Collection, Image } from '../data/galleryData';
+
+interface Props {
+	collections: Collection[];
+	images: Image[];
+}
+
+const { collections, images } = Astro.props;
+const owner = siteConfig.owner;
+
+const base = import.meta.env.BASE_URL;
+const toPath = (path: string) => (base === '/' ? path : `${base}${path}`);
+
+// The landscape layout below is measured against this photo (1200×900). Changing it means re-measuring the fence.
+const photo = toPath('/gallery/night/MC1021-2-1.webp');
+
+const rolls = collections.map((collection, i) => ({
+	...collection,
+	number: String(i + 1).padStart(2, '0'),
+	count: images.filter((image) => image.collections.includes(collection.id)).length,
+}));
+---
+
+<!--
+	Hero. The photo becomes a "stage" sized like background-size: cover, and the index of the collections ("rolls")
+	sits on the fence in perspective. Wider than 4:3 the name and button sit over the trees on the right; narrower
+	(phones) the name goes on the fence too and the button on the road. Past 12:5 it falls back to the title-card
+	panel over a fixed photo. Sizes are in stage container units, so 1 photo pixel = 1/12 cqw and everything stays
+	locked to the photo at any viewport size.
+-->
+<section class="hero relative min-h-screen items-center flex pt-20 pb-16">
+	<div
+		class="hero-bg fixed inset-0 z-0"
+		style={{
+			backgroundImage: `url(${photo})`,
+			backgroundSize: 'cover',
+			backgroundPosition: 'center',
+			backgroundRepeat: 'no-repeat',
+			opacity: 0.8,
+		}}
+	>
+	</div>
+
+	<div
+		class="hero-stage container-custom relative z-10 w-full"
+		style={{ '--hero-photo': `url(${photo})` }}
+	>
+		<Panel nudge={false} class="hero-panel max-w-4xl mx-auto" bodyClass="text-base md:text-lg">
+			<h1
+				class="hero-title mb-10 text-6xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-gb-green"
+			>
+				{owner}
+				<span class="inline-block">Photo</span>
+			</h1>
+
+			<div class="fence">
+				<div class="fence-text lifted">
+					<h2 class="edge-print mb-2">Contents</h2>
+					<ul class="mb-10">
+						{
+							rolls.map((roll) => (
+								<li>
+									<a
+										href={`#gallery/${roll.id}`}
+										class="roll-link flex items-baseline gap-3 sm:gap-4 px-1 -mx-1 py-0.5 hover:bg-gb-green hover:text-gb-bg"
+									>
+										<span class="roll-number font-mono text-gb-yellow">{roll.number}</span>
+										<span class="roll-name text-gb-fg">{roll.name}</span>
+										<span
+											class="leader flex-1 border-b border-dotted border-gb-gray/50"
+											aria-hidden="true"
+										/>
+										<span class="roll-count font-mono text-gb-gray">
+											{roll.count}
+											<span class="sr-only">photos</span>
+										</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+
+			<span class="hero-btn relative inline-block align-middle">
+				<span
+					class="absolute inset-0 bg-black/80 translate-x-[5px] translate-y-[5px]"
+					aria-hidden="true"></span>
+				<a
+					href="#gallery"
+					class="view-gallery-btn relative inline-flex items-center px-4 py-1.5 overflow-hidden bg-gb-bg1 text-gb-fg font-mono
+							transition-transform duration-200 hover:translate-x-[3px] hover:translate-y-[3px] motion-reduce:transition-none"
+				>
+					<span class="btn-bg absolute inset-0 bg-gb-green" aria-hidden="true"></span>
+					<span class="relative z-10">View the gallery ▸</span>
+				</a>
+			</span>
+		</Panel>
+	</div>
+</section>
+
+<style>
+	.view-gallery-btn .btn-bg {
+		transform: translateX(-101%);
+		transition: transform 400ms ease-out;
+	}
+
+	.view-gallery-btn:hover .btn-bg {
+		transform: translateX(0);
+	}
+
+	.view-gallery-btn:hover {
+		color: var(--gb-bg);
+	}
+
+	.roll-link:hover span {
+		color: var(--gb-bg);
+	}
+
+	.roll-link:hover .leader {
+		border-color: color-mix(in srgb, var(--gb-bg) 50%, transparent);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.view-gallery-btn .btn-bg {
+			transition: none;
+		}
+	}
+
+	/*
+	 * Registered so they compute to px on the stage (where cqw/cqh still mean the hero section, i.e. the visible
+	 * area) and inherit as px. Inside the stage, cqw means the stage itself.
+	 */
+	@property --view-w {
+		syntax: '<length>';
+		inherits: true;
+		initial-value: 0px;
+	}
+
+	@property --view-h {
+		syntax: '<length>';
+		inherits: true;
+		initial-value: 0px;
+	}
+
+	/*
+	 * The scene. Ultrawide screens (past 12:5) would crop the fence top and bottom, so they keep the panel.
+	 * Scoped styles are unlayered, so they beat Tailwind's (layered) utilities without !important.
+	 */
+	@media (max-aspect-ratio: 12/5) {
+		/* Full screen, except narrower than 4:3, where it's the whole photo at full width (75vw) */
+		.hero {
+			display: block;
+			height: min(100svh, 75vw);
+			min-height: 0;
+			padding: 0;
+			overflow: hidden;
+			container-type: size;
+		}
+
+		/* The stage scrolls with the page; a fixed photo would slide out from under the fence text */
+		.hero-bg {
+			display: none;
+		}
+
+		/*
+		 * background-size: cover, done by hand so its children can be positioned in photo coordinates.
+		 * Wider than 4:3 it's centred and the photo is cropped top and bottom; between 4:5 and 4:3 the section is
+		 * exactly 4:3, so nothing is cropped.
+		 */
+		.hero-stage {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			translate: -50% -50%;
+			width: max(100cqw, 133.333cqh);
+			max-width: none;
+			aspect-ratio: 4 / 3;
+			margin: 0;
+			padding: 0;
+			container-type: inline-size;
+			background-color: var(--gb-bg);
+			--view-w: 100cqw;
+			--view-h: 100cqh;
+			/*
+			 * Name + button block (≈ 14.4cqw + 0.75rem tall) centred vertically in the visible area below the
+			 * navbar. The stage is centred too, so the visible middle is the stage's middle (37.5cqw) + half the bar.
+			 */
+			--title-top: calc(37.5cqw + 1.375rem - 7.2cqw - 0.375rem);
+		}
+
+		.hero-stage::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: var(--hero-photo) center / cover no-repeat;
+			opacity: 0.8;
+		}
+
+		/* The panel's chrome goes away; its children are positioned against the stage */
+		.hero-stage :global(.hero-panel) {
+			position: static;
+			max-width: none;
+			margin: 0;
+			background: none;
+			backdrop-filter: none;
+			border: 0;
+			box-shadow: none;
+		}
+
+		.hero-stage :global(.hero-panel > div) {
+			padding: 0;
+		}
+
+		/* Name: flat, centred over the dark canopy on the right (photo x ≈ 960); the button centred under it */
+		.hero-title {
+			position: absolute;
+			top: var(--title-top);
+			left: 80cqw;
+			translate: -50% 0;
+			margin: 0;
+			font-size: 5.2cqw;
+			line-height: 0.95;
+			text-align: center;
+			white-space: nowrap;
+			/* A tight shadow plus a wide dark haze: it sits over the bright building and the light */
+			text-shadow:
+				0 0.15cqw 0.35cqw rgb(0 0 0 / 0.85),
+				0 0 2cqw rgb(0 0 0 / 0.6);
+		}
+
+		.hero-title span {
+			display: block;
+		}
+
+		.hero-btn {
+			position: absolute;
+			top: calc(var(--title-top) + 9.9cqw + 2.25cqw);
+			left: 80cqw;
+			translate: -50% 0;
+			white-space: nowrap;
+			font-size: max(0.875rem, 1.5cqw);
+		}
+
+		/*
+		 * The fence, as a plane. Measured from the photo: corners ≈ (0,0) (585,205) (555,738) (0,825), so the top and
+		 * bottom edges meet at a vanishing point at y ≈ 570. With the origin on the fence's left edge at that height,
+		 * perspective(1300px) rotateY(39deg) on a 1143×825 plane lands on those corners (all in photo px ÷ 12 → cqw).
+		 */
+		.fence {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 95.25cqw;
+			height: 68.75cqw;
+			transform-origin: 0 47.5cqw;
+			transform: perspective(108.33cqw) rotateY(39deg);
+		}
+
+		/*
+		 * Solid letters standing a little off the fence: a drop shadow cast onto it (drop-shadow() rather than
+		 * text-shadow so the leaders get one too; inside the plane it falls in perspective), and a thin light edge
+		 * on the top left, which also keeps the black readable where the fence is in shadow.
+		 */
+		.hero-stage {
+			--ink: #1d2021;
+			--ink-hover: var(--gb-yellow);
+		}
+
+		.lifted {
+			color: var(--ink);
+			filter: drop-shadow(0.18cqw 0.24cqw 0.12cqw rgb(0 0 0 / 0.55));
+			text-shadow: -0.035em -0.035em 0 rgb(235 219 178 / 0.55);
+		}
+
+		/* On the lit lower half, below the vines */
+		.fence-text {
+			position: absolute;
+			left: 5cqw;
+			top: 25.5cqw;
+			width: 54cqw;
+			font-size: 3.1cqw;
+			line-height: 1.22;
+		}
+
+		.fence .edge-print {
+			margin: 0 0 0.6cqw;
+			font-size: 1.9cqw;
+			font-weight: 700;
+			line-height: 1.3;
+			letter-spacing: 0.2em;
+			color: inherit;
+		}
+
+		.fence ul {
+			margin: 0;
+		}
+
+		.roll-link,
+		.roll-link:hover {
+			gap: 1.2cqw;
+			margin: 0;
+			padding: 0;
+			background: none;
+		}
+
+		.roll-link span {
+			color: inherit;
+		}
+
+		.roll-number,
+		.roll-count {
+			font-size: 0.75em;
+			font-weight: 700;
+		}
+
+		.roll-name {
+			white-space: nowrap;
+		}
+
+		.roll-link .leader {
+			border-color: currentColor;
+			border-bottom-width: 0.25cqw;
+			opacity: 0.6;
+		}
+
+		.roll-link:hover span,
+		.roll-link:focus-visible span {
+			color: var(--ink-hover);
+		}
+
+		.roll-link:hover .roll-name,
+		.roll-link:focus-visible .roll-name {
+			text-decoration: underline;
+			text-decoration-thickness: 0.08em;
+			text-underline-offset: 0.12em;
+		}
+
+		.roll-link:hover .leader,
+		.roll-link:focus-visible .leader {
+			border-bottom-style: solid;
+			opacity: 1;
+		}
+
+		.roll-link:focus-visible {
+			outline-color: currentColor;
+			outline-width: 0.25cqw;
+		}
+
+		/*
+		 * Phones and upright tablets (4:5 and narrower): the left 60% of the photo (x 0–720: the fence, the post
+		 * and the edge of the trees) at full width, so the section is 125vw tall. The name goes on the fence above
+		 * the contents and the button sits at the bottom.
+		 */
+		@media (max-aspect-ratio: 4/5) {
+			.hero {
+				height: 125vw;
+			}
+
+			.hero-stage {
+				left: 0;
+				top: 0;
+				translate: none;
+				width: 166.667cqw;
+			}
+
+			.hero-title {
+				left: 0;
+				translate: none;
+				top: 0;
+				width: 95.25cqw;
+				height: 68.75cqw;
+				padding: 8.5cqw 0 0 5cqw;
+				transform-origin: 0 47.5cqw;
+				transform: perspective(108.33cqw) rotateY(39deg);
+				pointer-events: none;
+				font-size: 7.4cqw;
+				line-height: 0.92;
+				text-align: left;
+				text-shadow: none;
+				filter: drop-shadow(0.3cqw 0.4cqw 0.2cqw rgb(0 0 0 / 0.6));
+			}
+
+			/* Bigger, so it reads at phone size; the fence has the room */
+			.fence-text {
+				top: 23.5cqw;
+				width: 62cqw;
+				font-size: 3.9cqw;
+			}
+
+			.fence .edge-print {
+				font-size: 2.3cqw;
+			}
+
+			.hero-btn {
+				top: auto;
+				right: auto;
+				bottom: 2.5cqw;
+				left: 5cqw;
+				translate: none;
+				font-size: max(0.875rem, 1.5cqw);
+			}
+		}
+	}
+</style>
