@@ -1,0 +1,361 @@
+---
+// The top bar: a port of philcifone.com's (www/src/components/SiteHeader.astro),
+// itself in the style of glitchRx's (glitcharaxia/site, Base.astro), so the
+// family of sites and apps share one: a frosted bar with the name on a dark
+// tab that hangs from the top edge, flush against the screen's left edge,
+// and the current page on a green tab hanging from the top edge.
+// Pattern notes: ~/.claude/patterns/top-bar.md. Keep the two bars in step.
+//
+// Differences from the apex: on wide screens the bar is fixed rather than
+// sticky, so the hero photo runs up under it, frosted; on phones (where the
+// hero is the tall fence layout) it sits above the photo and scrolls away
+// with the page, so it doesn't cover the top of the hero (Phil, 2026-11-30).
+// And on the home page "Gallery" takes the green tab while the gallery is on
+// screen (the script below).
+//
+// Each tab is a flat block plus, at each inner end, one cubic Bezier from
+// the tab's foot up to the screen's top edge, both control points level
+// with the foot and the edge, so the curve leaves the foot tangent to it
+// and meets the edge tangent too: no corner, which is what makes it look
+// grown out of the edge. The curve is drawn at a fixed size (an SVG beside
+// the flat block), so it keeps its shape whatever the tab's width.
+import siteConfig from '../../site.config.mjs';
+
+const base = import.meta.env.BASE_URL;
+const toPath = (path: string) => (base === '/' ? path : `${base}${path}`);
+
+const links = [
+	{ href: toPath('/#gallery'), label: 'Gallery', section: 'gallery' },
+	{ href: toPath('/cv'), label: 'CV' },
+	{ href: toPath('/about'), label: 'About' },
+	{ href: 'https://negativeearth.net', label: 'Blog', external: true },
+];
+
+// /cv and /cv/ both count. The in-page Gallery link is the script's job.
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (link: (typeof links)[number]) =>
+	!link.external && !link.section && path.startsWith(link.href.replace(/\/?$/, '/'));
+
+// Sizes in px: a 52 px bar, the tabs reaching 4 px below it.
+const DEPTH = 56;
+// One curve: foot at the left (x = 0), rising to the top edge at x = s + 1.
+// The box is one pixel wider than the curve and overlaps the flat block, so
+// no seam shows. Mirrored with scaleX(-1) for the other side.
+const curvePath = (s: number, h: number, k: number) => {
+	const n = (v: number) => +v.toFixed(2);
+	return `M 0 0 L 0 ${h} L 1 ${h} C ${n(1 + k * s)} ${h} ${n(1 + (1 - k) * s)} 0 ${n(s + 1)} 0 Z`;
+};
+// The name tab's curve: glitchRx's, about 49 px long (k 0.7), bending its
+// ends as roundly as the app's add tab. Phones get a shorter one (k 0.9).
+const NAME = { s: 49.2, k: 0.7 };
+const NAME_SMALL = { s: 28, k: 0.9 };
+const svg = ({ s, k }: { s: number; k: number }) => ({
+	box: `0 0 ${(s + 1).toFixed(2)} ${DEPTH}`,
+	path: curvePath(s, DEPTH, k),
+});
+// The page tab: the same S each side, drawn at its desktop size (a 40 px
+// run, control points 0.65 along) and squeezed by CSS on phones.
+const PAGE = { s: 40, k: 0.65 };
+const name = svg(NAME);
+const page = svg(PAGE);
+const nameSmall = svg(NAME_SMALL);
+---
+
+<header class="top">
+	<a class="name" href={base}>
+		<svg class="big" viewBox={name.box} preserveAspectRatio="none" aria-hidden="true"><path d={name.path} /></svg>
+		<svg class="small" viewBox={nameSmall.box} preserveAspectRatio="none" aria-hidden="true"><path d={nameSmall.path} /></svg>
+		<span>{siteConfig.owner}</span>
+	</a>
+	<nav aria-label="Primary">
+		<ul role="list">
+			{
+				links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							aria-current={isCurrent(link) ? 'page' : undefined}
+							data-section={link.section}
+							rel={link.external ? 'noopener' : undefined}
+						>
+							{/* The current page's tab: an S-curve each side of the flat block. */}
+							<svg class="curve left" viewBox={page.box} preserveAspectRatio="none" aria-hidden="true"><path d={page.path} /></svg>
+							<svg class="curve right" viewBox={page.box} preserveAspectRatio="none" aria-hidden="true"><path d={page.path} /></svg>
+							<span>{link.label}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	// On the home page, Gallery takes the green tab while the gallery fills
+	// the screen, and gives it back when you scroll up to the hero.
+	const gallery = document.getElementById('gallery');
+	const link = document.querySelector<HTMLAnchorElement>('.top a[data-section="gallery"]');
+	if (gallery && link) {
+		const update = () => {
+			if (gallery.getBoundingClientRect().top <= window.innerHeight / 2) link.setAttribute('aria-current', 'location');
+			else link.removeAttribute('aria-current');
+		};
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+	}
+</script>
+
+<style>
+	.top {
+		--depth: 56px; /* --bar (52px) is in global.css */
+		--name-w: 172px; /* the name tab, its curve included */
+		--curve: 49.2px; /* the name tab's curve */
+		--page-curve: 40px; /* the run of the page tab's side curves */
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 50;
+		height: calc(var(--bar) + env(safe-area-inset-top));
+		flex: none;
+		padding-top: env(safe-area-inset-top);
+		font-family: var(--font-text);
+		font-size: 0.95rem;
+	}
+
+	/* The bar: the card colour, frosted, behind everything else. It starts
+	   halfway along the name tab's curve, so none of it shows beside the tab. */
+	.top::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 0 calc(env(safe-area-inset-left) + var(--name-w) / 2);
+		z-index: -1;
+		border-bottom: var(--hairline);
+		background: color-mix(in srgb, var(--card) 82%, transparent);
+		-webkit-backdrop-filter: saturate(180%) blur(20px);
+		backdrop-filter: saturate(180%) blur(20px);
+	}
+	@supports not (backdrop-filter: blur(1px)) {
+		.top::before {
+			background: var(--card);
+		}
+	}
+
+	/* ---- The name tab: dark in both themes, flush left, hanging from the
+	   top edge and reaching 4 px below the bar. Its words are centred on its
+	   visible body: from the screen edge to the middle of its curve. */
+	.name {
+		--fill: #1d2021;
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: grid;
+		place-items: center;
+		width: calc(var(--name-w) + env(safe-area-inset-left));
+		height: calc(var(--depth) + env(safe-area-inset-top));
+		padding: env(safe-area-inset-top) calc(var(--curve) / 2) 0 env(safe-area-inset-left);
+		font-family: var(--font-heading);
+		font-size: 1.15rem;
+		color: #d5c4a1; /* gruvbox light2 */
+		text-decoration: none;
+		filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.25));
+		-webkit-tap-highlight-color: transparent;
+	}
+	/* The flat part, up to where the curve starts... */
+	.name::before {
+		content: '';
+		position: absolute;
+		inset: 0 var(--curve) 0 0;
+		background: var(--fill);
+	}
+	/* ...and the curve, at its own fixed size. */
+	.name svg {
+		position: absolute;
+		top: 0;
+		left: calc(100% - var(--curve) - 1px);
+		width: calc(var(--curve) + 1px);
+		height: 100%;
+		fill: var(--fill);
+	}
+	.name span {
+		position: relative;
+		white-space: nowrap;
+		/* Level with the nav's words, in the middle of the bar. */
+		margin-bottom: calc(var(--depth) - var(--bar));
+	}
+	.name .small {
+		display: none;
+	}
+	.name:focus-visible {
+		outline-offset: -4px;
+	}
+
+	/* ---- The nav: at the right on wide screens; on phones, centred on the
+	   bar as it shows (from the middle of the name tab's curve to the edge). */
+	nav {
+		position: absolute;
+		top: env(safe-area-inset-top);
+		bottom: 0;
+		left: calc(env(safe-area-inset-left) + var(--name-w) - var(--curve) / 2);
+		right: env(safe-area-inset-right);
+		display: flex;
+		justify-content: center;
+	}
+	/* Every link hangs from the top of the bar; the page tab is just taller,
+	   so all the words stay on one line. */
+	ul {
+		display: flex;
+		align-items: flex-start;
+		gap: 14px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	nav a {
+		position: relative;
+		display: flex;
+		align-items: center;
+		height: var(--bar);
+		padding-inline: 8px;
+		color: var(--ink);
+		text-decoration: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+	nav a span {
+		position: relative;
+	}
+	nav a:hover span {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-underline-offset: 0.3em;
+	}
+	nav a:focus-visible {
+		outline-offset: -6px;
+	}
+
+	/* The current page: a green tab hanging from the top edge, reaching 4 px
+	   below the bar like the name tab, each side one long S-curve up into the
+	   edge (the name tab's curve, mirrored). The curves sit outside the
+	   link's box, in the gaps, so the layout doesn't move from page to page;
+	   the gaps are wide enough that a curve clears the next word. */
+	nav a .curve {
+		display: none;
+	}
+	nav a[aria-current] {
+		--fill: var(--accent);
+		height: var(--depth);
+		padding-bottom: calc(var(--depth) - var(--bar));
+		color: var(--accent-ink);
+		font-weight: 600;
+		filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.2));
+	}
+	nav a[aria-current]::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--fill);
+	}
+	nav a[aria-current] .curve {
+		display: block;
+		position: absolute;
+		top: 0;
+		width: calc(var(--page-curve) + 1px);
+		height: 100%;
+		fill: var(--fill);
+	}
+	nav a[aria-current] .right {
+		left: calc(100% - 1px);
+	}
+	nav a[aria-current] .left {
+		right: calc(100% - 1px);
+		transform: scaleX(-1);
+	}
+	nav a[aria-current]:hover span {
+		text-decoration: none;
+	}
+
+	@media (min-width: 40rem) {
+		nav {
+			justify-content: flex-end;
+		}
+		nav {
+			padding-right: max(48px, clamp(1rem, 4vw, 2rem));
+		}
+		ul {
+			gap: 26px;
+		}
+		nav a {
+			padding-inline: 12px;
+		}
+	}
+
+	/* Phones: a narrower name tab with the shorter curve and a smaller name,
+	   as glitchRx does at its smallest width. The links spread evenly across
+	   the bar, and the green tab gets slimmer (less padding) as the screen
+	   narrows, so its curves keep their length and bend naturally instead of
+	   being squeezed. The nav keeps a curve's width at each end, so the
+	   first and last tabs' curves stay on screen. */
+	@media (max-width: 39.99rem) {
+		.top {
+			--name-w: 128px;
+			--curve: 28px;
+			--page-curve: 24px;
+			--link-pad: 6px;
+			font-size: 0.9rem;
+		}
+		.name .big {
+			display: none;
+		}
+		.name .small {
+			display: block;
+		}
+		.name {
+			font-size: 1rem;
+		}
+		nav {
+			padding-inline: calc(var(--page-curve) - 6px) var(--page-curve);
+		}
+		ul {
+			flex: 1;
+			justify-content: space-between;
+			/* The words sit halfway down the tab, where a curve is only about
+			   half its run out from the tab, so a gap of half a curve plus a
+			   little clears it. */
+			gap: calc(var(--page-curve) / 2 + 4px);
+		}
+		nav a {
+			padding-inline: 3px;
+		}
+		nav a[aria-current] {
+			padding-inline: var(--link-pad);
+		}
+	}
+	@media (max-width: 399px) {
+		.top {
+			--name-w: 112px;
+			--page-curve: 20px;
+			--link-pad: 4px;
+			font-size: 0.84rem;
+		}
+		.name {
+			font-size: 0.92rem;
+		}
+	}
+	@media (max-width: 355px) {
+		.top {
+			--name-w: 98px;
+			--page-curve: 17px;
+			--link-pad: 3px;
+			font-size: 0.8rem;
+		}
+		.name {
+			font-size: 0.86rem;
+		}
+	}
+
+	/* Phones and other tall screens (the hero's fence layout, LandingHero-1.astro): the bar sits above the photo,
+	   in the page, and scrolls away with it. Its tabs still hang 4px over the photo's top edge. */
+	@media (max-aspect-ratio: 4/5) {
+		.top {
+			position: relative;
+		}
+	}
+</style>

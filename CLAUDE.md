@@ -125,24 +125,26 @@ Central configuration for site metadata:
 
 ## Styling
 
-### Design: Gruvbox dark, translucent panels + tmux bar
-- Colors are Gruvbox dark, exposed as Tailwind `gb-*` colors (`tailwind.config.js`) and `--gb-*` CSS variables (`global.css`): `bg`, `bg1`, `fg`, `green` (#98971a, primary), `green-bright`, `gray`, `yellow`
-- Fonts: Young Serif for names, headings and prose; Courier Prime (`font-mono`) for chrome (nav, edge print, filters, captions, years)
-- The terminal theme was toned down on 2026-10-31: no shell prompts, blinking cursor, typing intro or filename titles. Only the navbar stays terminal-like. A literal film-strip edge (sprocket holes, frame numbers) on every panel was tried and dropped as too much; keep it understated. The old version is in `../archive/photo-terminal-theme-2026-10-31.tar.gz`
-- `Panel.astro`: translucent dark panel (`bg-gb-bg/70` + backdrop blur, so the page photo shows through like a terminal window) with a hard black offset box-shadow; use it instead of hand-rolled cards. Don't put a shadow box *behind* it, it would show through
-- `.edge-print` (global.css): small letterspaced uppercase yellow mono, for labels, counters and photo captions
-- `NavBar.astro` is a tmux-style status bar; number keys 0-4 switch windows (4:blog links out to negativeearth.net) (`src/scripts/shortcuts.ts`)
-- `Gallery.astro` wraps the edge-print counter (`▸ <roll> · <n> frames`), `CollectionTabs` and `PhotoGrid`; filtering updates the roll name and count
+### Design: philcifone.com's look, dark, with translucent panels
+- Unified with philcifone.com (`../www`) and glitchRx on 2026-11-30. The terminal theme (tmux bar, number-key shortcuts, `>`/`▸` markers, `[n]` counts, yellow edge print) is gone; the old version is in git (`0fcb122`) and `../archive/photo-terminal-theme-2026-10-31.tar.gz`
+- Colors: the apex's dark theme. Tokens in `global.css` (`--paper`, `--card`, `--ink`, `--muted`, `--rule`, `--accent`, `--accent-ink`) and the same values as Tailwind `gb-*` colors in `tailwind.config.js` (`bg`, `bg1`, `fg`, `green`, `green-bright`, `gray`, `rule`). Keep both in step with `../www/src/styles/tokens.css`. Dark only, whatever the system setting
+- Fonts (the family standard): Young Serif for headings, Outfit (`font-sans`, the body default) for text, Courier Prime (`font-mono`) for metadata (counts, years, notes, captions)
+- `SiteHeader.astro`: the family top bar, ported from `../www/src/components/SiteHeader.astro` (pattern: `~/.claude/patterns/top-bar.md`). Keep the two in step. On wide screens it's fixed rather than sticky, so the hero runs under it; on phones and tall screens (`max-aspect-ratio: 4/5`, the hero's fence layout) it sits above the photo and scrolls away. `--bar` (52px) is in `global.css`; `.page-top` gives CV and About the right top padding for either case. On the home page, Gallery takes the green tab while the gallery is on screen (`aria-current="location"`)
+- Rounded corners everywhere (2026-11-30): `--radius` 14px (cards), `--radius-sm` 10px (controls), `--radius-photo` 8px (grid tiles; set it to 0 for square photos), in `global.css`
+- `CollectionTabs.astro`: a glitchRx segmented control (grey track set slightly in, inactive words faded to `#bdae93`, chosen segment raised in the accent green), always ONE row: centred when it fits, sliding sideways with faded edges when it doesn't (phones), and scrolled to show the chosen collection. No counts. Chosen from a mockup of six options on 2026-11-30 (https://claude.ai/artifact/4U9E1sY2xt6EshoafYgNu5); wrapping onto several rows, per-tab inset shadows and dividers were all tried and dropped
+- `Panel.astro`: translucent dark panel (`bg-gb-bg/70` + backdrop blur, rounded) with a hard black offset box-shadow and no border; use it instead of hand-rolled cards. Don't put a shadow box *behind* it, it would show through
+- `.label` (global.css): small uppercase mono in `--muted`, the apex's metadata style, for labels, counters and photo captions
+- `Gallery.astro` wraps `CollectionTabs` and `PhotoGrid` (the "<roll> · <n> frames" counter was removed 2026-11-30)
 - Never put effects or overlays on the photos themselves; there is no ambient motion, and everything respects `prefers-reduced-motion`
 
 ### Global Styles
-- `src/styles/global.css`: Base styles, Gruvbox variables, `.edge-print`
-- `src/styles/glightbox-custom.css`: Lightbox styling (Gruvbox overlay, mono caption, slide counter)
+- `src/styles/global.css`: fonts, tokens, base styles, `.label`
+- `src/styles/glightbox-custom.css`: Lightbox styling (dark overlay, mono caption, slide counter)
 
 ## Routes and Pages
 
 - `/` (index.astro): Hero (`LandingHero-1.astro`) with a numbered index of collections ("rolls"), followed by the gallery
-  - The hero is a scene: the photo becomes a "stage" (background-size: cover done by hand, `container-type: inline-size`) and the index sits on the fence in perspective (`perspective() rotateY()` plane) as solid black "lifted" letters: a drop shadow cast on the fence plus a thin cream edge top-left (`.lifted`; `--ink`/`--ink-hover` on `.hero-stage`). Spray-paint versions (blend modes, SVG roughen filter, yellow fill + outline) were tried and dropped
+  - The hero is a scene: the photo becomes a "stage" (background-size: cover done by hand, `container-type: inline-size`) and the index sits on the fence in perspective (`perspective() rotateY()` plane) as cream Outfit 450 letters on a glass card (`.glass` / `.fence-card`: the page colour at 30%, `blur(0.8cqw)`, radius 1.1cqw, no shadow), with a light drop shadow (`.lifted`; `--ink`/`--ink-hover` on `.hero-stage`). On desktop the name gets the same card (`.hero-title::before`); on phones the name is centred over the contents and the fence card reaches up behind it. Chosen 2026-11-30 in the Fence Legibility Lab mockup (https://claude.ai/artifact/5jFYUnFUR996uSN9gZHSrV). Earlier tries: black letters with a light rim straight on the fence (hard to read), spray paint (blend modes, SVG roughen filter, yellow fill + outline)
   - Wider than 4:3: full screen, stage centred, name and button flat over the trees on the right. 4:5 to 4:3: the whole photo at full width (hero is 75vw tall), same layout
   - 4:5 and narrower (phones, tablets upright): the left 60% of the photo (fence, post, edge of the trees) at full width, so the hero is 125vw tall and the gallery starts below it. The name sits on the fence in plain green (drop shadow, no outline) above a larger index; the button is at the bottom
   - Wider than 12:5 (ultrawide): the old title-card panel over a fixed photo

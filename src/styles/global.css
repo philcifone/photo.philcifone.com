@@ -1,33 +1,76 @@
-@import '@fontsource/young-serif';
-@import '@fontsource/courier-prime/400.css';
-@import '@fontsource/courier-prime/700.css';
+/* Self-hosted fonts (Fontsource; Astro bundles the woff2 files, so there are no
+   requests to Google Fonts). Latin subset only, as on philcifone.com. */
+@import '@fontsource/young-serif/latin-400.css';
+@import '@fontsource-variable/outfit/wght.css';
+@import '@fontsource/courier-prime/latin-400.css';
+@import '@fontsource/courier-prime/latin-700.css';
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 
 @config "../../tailwind.config";
 
 @layer base {
+	/*
+	 * Design tokens, named and valued as philcifone.com's dark theme
+	 * (www/src/styles/tokens.css). The --gb-* names are the same colours under
+	 * the names this site's components already use; tailwind.config.js has
+	 * them too, for the bg-gb-* / text-gb-* classes.
+	 */
 	:root {
-		--gb-bg: #282828;
+		--paper: #1d2021;
+		--card: #282828; /* a step off the page: the top bar (apex --frame-fill) */
+		--ink: #ebdbb2;
+		--muted: #a89984;
+		--rule: #504945;
+		--accent: #98971a;
+		--accent-ink: #1d2021; /* text on an accent fill */
+		--hairline: 1px solid var(--rule);
+
+		/* Rounded corners, as glitchRx (Phil, 2026-11-30): cards, then controls,
+		   then the photo tiles (set --radius-photo to 0 for square photos). */
+		--radius: 14px;
+		--radius-sm: 10px;
+		--radius-photo: 8px;
+
+		--font-heading: 'Young Serif', Georgia, 'Times New Roman', serif;
+		--font-text: 'Outfit Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+		--font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+
+		--gb-bg: var(--paper);
 		--gb-bg1: #3c3836;
-		--gb-fg: #ebdbb2;
-		--gb-green: #98971a;
+		--gb-fg: var(--ink);
+		--gb-green: var(--accent);
 		--gb-green-bright: #b8bb26;
-		--gb-gray: #928374;
-		--gb-yellow: #d79921;
+		--gb-gray: var(--muted);
+
+		/* The top bar's height (SiteHeader.astro). Links that jump within a
+		   page stop below it. */
+		--bar: 52px;
+
+		/* Photographs read best on dark: the site stays dark whatever the
+		   system setting. */
 		color-scheme: dark;
 	}
 
 	html {
 		scroll-behavior: smooth;
-		scroll-padding-top: 3rem;
+		scroll-padding-top: calc(var(--bar) + 1rem);
+	}
+
+	/* Where the top bar scrolls away with the page (phones, SiteHeader.astro), jumps need no room for it */
+	@media (max-aspect-ratio: 4/5) {
+		html {
+			scroll-padding-top: 1rem;
+		}
 	}
 
 	body {
-		background-color: var(--gb-bg);
-		color: var(--gb-fg);
-		font-family: 'Young Serif', serif;
-		/* Better font rendering */
+		background-color: var(--paper);
+		color: var(--ink);
+		font-family: var(--font-text);
+		/* Young Serif ships one weight and Outfit is variable: never let the
+		   browser fake a bold or italic. */
+		font-synthesis: none;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 	}
@@ -38,23 +81,18 @@
 	h4,
 	h5,
 	h6 {
-		font-family: 'Young Serif', serif;
-		font-weight: 400;
-	}
-
-	#logo {
-		font-family: 'Young Serif', serif;
+		font-family: var(--font-heading);
 		font-weight: 400;
 	}
 
 	::selection {
-		background-color: var(--gb-green);
-		color: var(--gb-bg);
+		background-color: var(--accent);
+		color: var(--accent-ink);
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--gb-yellow);
-		outline-offset: 2px;
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -69,13 +107,26 @@
 		@apply max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8;
 	}
 
-	/* Small letterspaced caps for labels, counters and captions (like the print along the edge of 35mm film) */
-	.edge-print {
-		font-family: 'Courier Prime', 'Courier New', monospace;
-		font-size: 0.75rem;
+	/* Room at the top of a page for the top bar: it lies over the page on wide screens and sits above it, in the
+	   page, on phones (SiteHeader.astro), so the gap under it looks the same either way. */
+	.page-top {
+		padding-top: calc(var(--bar) + 4rem);
+	}
+
+	@media (max-aspect-ratio: 4/5) {
+		.page-top {
+			padding-top: 3rem;
+		}
+	}
+
+	/* Small mono caps for labels, counts and captions: philcifone.com's
+	   metadata style (its section labels and table headers). */
+	.label {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
 		line-height: 1.25rem;
-		letter-spacing: 0.16em;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--gb-yellow);
+		color: var(--muted);
 	}
 }

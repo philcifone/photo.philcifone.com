@@ -41,7 +41,7 @@ const publications = [
 	>
 	</div>
 
-	<section class="relative min-h-screen py-28 md:py-32">
+	<section class="page-top relative min-h-screen pb-28 md:pb-32">
 		<!-- Content -->
 		<div class="container-custom relative z-10">
 			<div class="max-w-6xl mx-auto">
@@ -62,7 +62,7 @@ const publications = [
 								<ul class="space-y-4">
 									{section.items.map((item) => (
 										<li class="grid grid-cols-[3.5rem_1fr] gap-3 text-lg leading-snug">
-											<span class="font-mono text-gb-yellow pt-px">{item.year}</span>
+											<span class="font-mono text-gb-gray pt-px">{item.year}</span>
 											<span>
 												{item.text}
 												{item.note && <span class="block font-mono text-base text-gb-gray mt-1">{item.note}</span>}

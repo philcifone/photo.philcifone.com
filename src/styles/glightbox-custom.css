@@ -23,7 +23,7 @@
 	background: rgba(29, 32, 33, 0.96);
 }
 
-/* Caption: file path in mono, styled as a status line */
+/* Caption: the file path in mono, as a metadata line */
 .glightbox-clean .gslide-description {
 	background: var(--gb-bg);
 }
@@ -34,7 +34,7 @@
 
 .glightbox-clean .gslide-title {
 	margin: 0;
-	font-family: 'Courier Prime', 'Courier New', monospace;
+	font-family: var(--font-mono);
 	font-size: 0.875rem;
 	font-weight: 400;
 	color: var(--gb-fg);
@@ -42,7 +42,7 @@
 
 .glightbox-clean .gslide-desc {
 	margin-top: 0.25rem;
-	font-family: 'Young Serif', serif;
+	font-family: var(--font-text);
 	color: var(--gb-gray);
 }
 
@@ -52,16 +52,16 @@
 	top: 1.25rem;
 	left: 1.25rem;
 	z-index: 9999;
-	font-family: 'Courier Prime', 'Courier New', monospace;
+	font-family: var(--font-mono);
 	font-size: 1rem;
-	color: var(--gb-yellow);
+	color: var(--muted);
 }
 
 .glightbox-clean .gclose,
 .glightbox-clean .gnext,
 .glightbox-clean .gprev {
 	background-color: rgba(60, 56, 54, 0.8);
-	border-radius: 0;
+	border-radius: var(--radius-sm);
 }
 
 .glightbox-clean .gclose:hover,

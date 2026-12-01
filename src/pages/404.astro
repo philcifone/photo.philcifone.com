@@ -12,14 +12,14 @@ const toPath = (path: string) => base === '/' ? path : `${base}${path}`;
 			<Panel nudge={false} class="max-w-3xl mx-auto" bodyClass="text-lg md:text-xl">
 				<h1 class="mb-4 text-4xl md:text-6xl text-gb-green">Page not found</h1>
 				<p class="mb-8">
-					There's nothing at <code class="missing-path font-mono text-gb-yellow break-all">this address</code>.
+					There's nothing at <code class="missing-path font-mono text-gb-fg break-all">this address</code>.
 				</p>
-				<ul class="flex flex-wrap gap-x-8 gap-y-2 font-mono text-base md:text-lg">
+				<ul class="flex flex-wrap gap-x-8 gap-y-2 text-base md:text-lg">
 					<li>
-						<a href={toPath('/')} class="text-gb-green-bright underline underline-offset-4 hover:bg-gb-green hover:text-gb-bg">Home ▸</a>
+						<a href={toPath('/')} class="text-gb-green-bright underline underline-offset-4 hover:decoration-2">Home</a>
 					</li>
 					<li>
-						<a href={toPath('/#gallery')} class="text-gb-green-bright underline underline-offset-4 hover:bg-gb-green hover:text-gb-bg">Gallery ▸</a>
+						<a href={toPath('/#gallery')} class="text-gb-green-bright underline underline-offset-4 hover:decoration-2">Gallery</a>
 					</li>
 				</ul>
 			</Panel>

@@ -1,7 +1,7 @@
 ---
 /**
  * CollectionTabs Component
- * Collection filter buttons with photo counts
+ * Collection filter buttons (no counts: Phil, 2026-11-30)
  *
  * Uses client-side filtering for instant switching without page refreshes
  */
@@ -9,7 +9,6 @@
 interface Collection {
 	id: string | undefined;
 	name: string;
-	count: number;
 }
 
 interface Props {
@@ -20,29 +19,25 @@ interface Props {
 const { collections, activeCollection } = Astro.props;
 ---
 
-<div class="flex flex-wrap gap-3 mb-10 font-mono">
+<!--
+	A segmented control, as glitchRx's (web/src/app.css .segmented): a grey track with the chosen segment raised in
+	the card colour. Always one row (Phil picked option A of the filter mockup, 2026-11-30): centred when it fits;
+	when it doesn't (phones), it slides sideways, its edges fading where there is more to see.
+-->
+<div class="segmented mb-10" role="group" aria-label="Collections">
 	{
 		collections.map((collection) => {
 			const isActive = collection.id === activeCollection;
 			return (
 				<button
 					type="button"
-					class="collection-btn relative inline-flex items-center px-4 py-2 text-base md:text-lg
-							bg-gb-bg1 text-gb-fg overflow-hidden cursor-pointer
-							shadow-[4px_4px_0_rgba(0,0,0,0.8)]"
+					class="collection-btn"
 					data-collection={collection.id || ''}
 					data-name={collection.name}
 					data-active={isActive ? 'true' : 'false'}
 					aria-pressed={isActive ? 'true' : 'false'}
 				>
-					<span class="btn-bg absolute inset-0 bg-gb-green" aria-hidden="true" />
-					<span class="relative z-10">
-						<span class="btn-marker" aria-hidden="true">
-							&gt;
-						</span>
-						{collection.name}
-						<span class="btn-count">[{collection.count}]</span>
-					</span>
+					{collection.name}
 				</button>
 			);
 		})
@@ -54,20 +49,43 @@ const { collections, activeCollection } = Astro.props;
 
 	document.addEventListener('DOMContentLoaded', () => {
 		const btns = document.querySelectorAll<HTMLElement>('.collection-btn');
-		const roll = document.getElementById('gallery-roll');
-		const count = document.getElementById('gallery-count');
+		const track = document.querySelector<HTMLElement>('.segmented');
+		const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-		const select = (collectionId: string) => {
+		// Fade an edge of the row when there is more to slide to on that side
+		const updateFades = () => {
+			if (!track) return;
+			const max = track.scrollWidth - track.clientWidth;
+			track.classList.toggle('fade-start', track.scrollLeft > 2);
+			track.classList.toggle('fade-end', max > 2 && track.scrollLeft < max - 2);
+		};
+
+		// Slide the row so the chosen segment sits in its middle (only does anything when the row overflows)
+		const reveal = (btn: HTMLElement, smooth = true) => {
+			if (!track) return;
+			track.scrollTo({
+				left: btn.offsetLeft - (track.clientWidth - btn.offsetWidth) / 2,
+				behavior: smooth && !reduceMotion.matches ? 'smooth' : 'auto',
+			});
+		};
+
+		const select = (collectionId: string, smooth = true) => {
 			btns.forEach((b) => {
 				const isCurrentBtn = (b.dataset.collection || '') === collectionId;
 				b.dataset.active = String(isCurrentBtn);
 				b.setAttribute('aria-pressed', String(isCurrentBtn));
-				if (isCurrentBtn && roll) roll.textContent = b.dataset.name || '';
+				if (isCurrentBtn) reveal(b, smooth);
 			});
 
-			const visible = filterGalleryByCollection(collectionId);
-			if (count) count.textContent = String(visible);
+			filterGalleryByCollection(collectionId);
 		};
+
+		if (track) {
+			track.addEventListener('scroll', updateFades, { passive: true });
+			// Width changes (window resize, fonts arriving) change whether the row overflows
+			new ResizeObserver(updateFades).observe(track);
+			updateFades();
+		}
 
 		btns.forEach((btn) => {
 			btn.addEventListener('click', () => {
@@ -83,7 +101,7 @@ const { collections, activeCollection } = Astro.props;
 			const match = location.hash.match(/^#gallery\/(.+)$/);
 			const collectionId = match ? decodeURIComponent(match[1]) : '';
 			if (!collectionId || !document.querySelector(`.collection-btn[data-collection="${CSS.escape(collectionId)}"]`)) return;
-			select(collectionId);
+			select(collectionId, false);
 			document.getElementById('gallery')?.scrollIntoView();
 		};
 
@@ -93,42 +111,79 @@ const { collections, activeCollection } = Astro.props;
 </script>
 
 <style>
-	.btn-bg {
-		transform: translateX(-101%);
-		transition: transform 400ms ease-out;
+	.segmented {
+		/* Positioned so the segments' offsetLeft is measured from the track (the script's reveal()) */
+		position: relative;
+		display: flex;
+		gap: 3px;
+		padding: 3px;
+		background: rgb(235 219 178 / 0.12); /* the track: glitchRx's --fill, a step stronger on the bare page */
+		/* Set a little into the page: a faint shade along its top edge */
+		box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+		border-radius: var(--radius-sm);
+		/* Centred when it fits; as wide as the page and sliding sideways when it doesn't */
+		width: fit-content;
+		max-width: 100%;
+		margin-inline: auto;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
 	}
 
-	.collection-btn:hover .btn-bg,
-	.collection-btn[data-active='true'] .btn-bg {
-		transform: translateX(0);
-	}
-
-	.collection-btn:hover,
-	.collection-btn[data-active='true'] {
-		color: var(--gb-bg);
-	}
-
-	.btn-count {
-		color: var(--gb-gray);
-	}
-
-	.collection-btn:hover .btn-count,
-	.collection-btn[data-active='true'] .btn-count {
-		color: inherit;
-		opacity: 0.75;
-	}
-
-	/* Only the active filter shows the > marker */
-	.btn-marker {
+	.segmented::-webkit-scrollbar {
 		display: none;
 	}
 
-	.collection-btn[data-active='true'] .btn-marker {
-		display: inline;
+	/* The faded edges, where there is more to slide to (set by the script) */
+	.segmented.fade-end {
+		mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+	}
+
+	.segmented.fade-start {
+		mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+	}
+
+	.segmented.fade-start.fade-end {
+		mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+	}
+
+	.collection-btn {
+		flex: none;
+		min-height: 38px;
+		padding: 8px 14px;
+		border-radius: calc(var(--radius-sm) - 3px);
+		background: none;
+		/* Inactive: the words faded to a softer cream (gruvbox fg3, 5.5:1 on the track) at regular weight */
+		color: #bdae93;
+		font-size: 1rem;
+		line-height: 1.35;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			background-color 150ms,
+			color 150ms;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	/* Hover only where a pointer really hovers (touch Safari keeps :hover after a tap) */
+	@media (hover: hover) {
+		.collection-btn:hover {
+			background: rgb(235 219 178 / 0.08);
+			color: var(--ink);
+		}
+	}
+
+	/* The chosen segment, raised, in the accent green (as the top bar's page tab). Listed after :hover so it
+	   always wins. */
+	.collection-btn[data-active='true'] {
+		background: var(--accent);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+		color: var(--accent-ink);
+		font-weight: 600;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.btn-bg {
+		.collection-btn {
 			transition: none;
 		}
 	}

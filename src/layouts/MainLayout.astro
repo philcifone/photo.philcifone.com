@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import siteConfig from '../../site.config.mjs';
 import Footer from '../components/Footer.astro';
-import NavBar from '../components/NavBar.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
 	/** Page name for the tab title, e.g. 'About' → "About | Phil Cifone Photo". Omit on the homepage. */
@@ -20,19 +20,17 @@ const toPath = (path: string) => base === '/' ? path : `${base}${path}`;
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/x-icon" href={toPath(`/${favicon}`)} />
-		<meta name="viewport" content="width=device-width" />
+		<!-- viewport-fit=cover lets the top bar's tabs reach into the notch area (safe-area insets) -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={`Photography by ${owner}`} />
 		<title>{title ? `${title} | ${owner} Photo` : `${owner} Photo`}</title>
 	</head>
 	<body class="min-h-full flex flex-col">
-		<NavBar />
+		<SiteHeader />
 		<main class="flex-1">
 			<slot />
 		</main>
 		<Footer />
-		<script>
-			import '../scripts/shortcuts';
-		</script>
 	</body>
 </html>

@@ -2,6 +2,7 @@
 /**
  * Panel Component
  * Translucent dark panel (the page background shows through, blurred) with a hard black offset shadow.
+ * No border: the edge is the blur and the shadow (Phil, 2026-11-30).
  *
  * The shadow is a box-shadow rather than a box behind the panel: a box would show through the
  * translucent background and darken everything except an 8px strip along the top and left.
@@ -19,7 +20,7 @@ const { class: className, bodyClass, nudge = true } = Astro.props;
 
 <div
 	class:list={[
-		'panel relative bg-gb-bg/70 backdrop-blur-md text-gb-fg border border-gb-bg1/80',
+		'panel relative overflow-hidden rounded-[var(--radius)] bg-gb-bg/70 backdrop-blur-md text-gb-fg',
 		'shadow-[8px_8px_0_rgb(0_0_0/0.8)]',
 		nudge &&
 			'transition-[translate,box-shadow] duration-200 hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0_rgb(0_0_0/0.8)] motion-reduce:transition-none',

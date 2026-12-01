@@ -57,8 +57,10 @@ const rolls = collections.map((collection, i) => ({
 			</h1>
 
 			<div class="fence">
-				<div class="fence-text lifted">
-					<h2 class="edge-print mb-2">Contents</h2>
+				<div class="fence-text">
+					<div class="glass fence-card" aria-hidden="true"></div>
+					<div class="lifted">
+					<h2 class="label mb-2">Contents</h2>
 					<ul class="mb-10">
 						{
 							rolls.map((roll) => (
@@ -67,7 +69,7 @@ const rolls = collections.map((collection, i) => ({
 										href={`#gallery/${roll.id}`}
 										class="roll-link flex items-baseline gap-3 sm:gap-4 px-1 -mx-1 py-0.5 hover:bg-gb-green hover:text-gb-bg"
 									>
-										<span class="roll-number font-mono text-gb-yellow">{roll.number}</span>
+										<span class="roll-number font-mono text-gb-green">{roll.number}</span>
 										<span class="roll-name text-gb-fg">{roll.name}</span>
 										<span
 											class="leader flex-1 border-b border-dotted border-gb-gray/50"
@@ -82,20 +84,21 @@ const rolls = collections.map((collection, i) => ({
 							))
 						}
 					</ul>
+					</div>
 				</div>
 			</div>
 
 			<span class="hero-btn relative inline-block align-middle">
 				<span
-					class="absolute inset-0 bg-black/80 translate-x-[5px] translate-y-[5px]"
+					class="absolute inset-0 rounded-[var(--radius-sm)] bg-black/80 translate-x-[5px] translate-y-[5px]"
 					aria-hidden="true"></span>
 				<a
 					href="#gallery"
-					class="view-gallery-btn relative inline-flex items-center px-4 py-1.5 overflow-hidden bg-gb-bg1 text-gb-fg font-mono
+					class="view-gallery-btn relative inline-flex items-center px-4 py-1.5 overflow-hidden rounded-[var(--radius-sm)] bg-gb-bg1 text-gb-fg
 							transition-transform duration-200 hover:translate-x-[3px] hover:translate-y-[3px] motion-reduce:transition-none"
 				>
 					<span class="btn-bg absolute inset-0 bg-gb-green" aria-hidden="true"></span>
-					<span class="relative z-10">View the gallery ▸</span>
+					<span class="relative z-10">View the gallery</span>
 				</a>
 			</span>
 		</Panel>
@@ -118,6 +121,11 @@ const rolls = collections.map((collection, i) => ({
 
 	.roll-link:hover span {
 		color: var(--gb-bg);
+	}
+
+	/* The glass cards only exist in the scene below, not in the ultrawide panel */
+	.fence-card {
+		display: none;
 	}
 
 	.roll-link:hover .leader {
@@ -186,10 +194,11 @@ const rolls = collections.map((collection, i) => ({
 			--view-w: 100cqw;
 			--view-h: 100cqh;
 			/*
-			 * Name + button block (≈ 14.4cqw + 0.75rem tall) centred vertically in the visible area below the
-			 * navbar. The stage is centred too, so the visible middle is the stage's middle (37.5cqw) + half the bar.
+			 * Name card + button block (from the card's top, 2cqw above the name, to the button's foot: ≈ 19cqw +
+			 * 0.75rem) centred vertically in the visible area below the top bar. The stage is centred too, so the
+			 * visible middle is the stage's middle (37.5cqw) + half the bar.
 			 */
-			--title-top: calc(37.5cqw + 1.375rem - 7.2cqw - 0.375rem);
+			--title-top: calc(37.5cqw + var(--bar) / 2 - 7.5cqw - 0.375rem);
 		}
 
 		.hero-stage::before {
@@ -218,6 +227,8 @@ const rolls = collections.map((collection, i) => ({
 		/* Name: flat, centred over the dark canopy on the right (photo x ≈ 960); the button centred under it */
 		.hero-title {
 			position: absolute;
+			z-index: 2; /* above the fence plane, whose card reaches up behind it on phones */
+			isolation: isolate; /* so its card (::before) sits behind its words */
 			top: var(--title-top);
 			left: 80cqw;
 			translate: -50% 0;
@@ -236,9 +247,37 @@ const rolls = collections.map((collection, i) => ({
 			display: block;
 		}
 
+		/*
+		 * Glass cards behind the words (Phil's picks in the Fence Legibility Lab, 2026-11-30): the page colour at
+		 * 30%, blurred, no shadow (Phil dropped it). One behind the contents on the fence (in its perspective),
+		 * and on desktop one behind the name; on phones the fence card reaches up behind the name instead.
+		 */
+		.glass {
+			border-radius: 1.1cqw;
+			background: rgb(29 32 33 / 0.3);
+			backdrop-filter: blur(0.8cqw) saturate(140%);
+		}
+
+		.fence-card {
+			display: block;
+			position: absolute;
+			inset: -2cqw;
+		}
+
+		.hero-title::before {
+			content: '';
+			position: absolute;
+			inset: -2cqw;
+			z-index: -1;
+			border-radius: 1.1cqw;
+			background: rgb(29 32 33 / 0.3);
+			backdrop-filter: blur(0.8cqw) saturate(140%);
+		}
+
 		.hero-btn {
 			position: absolute;
-			top: calc(var(--title-top) + 9.9cqw + 2.25cqw);
+			/* Below the name (9.9cqw) and its card's padding (2cqw), plus a gap */
+			top: calc(var(--title-top) + 9.9cqw + 4.25cqw);
 			left: 80cqw;
 			translate: -50% 0;
 			white-space: nowrap;
@@ -252,6 +291,7 @@ const rolls = collections.map((collection, i) => ({
 		 */
 		.fence {
 			position: absolute;
+			z-index: 1;
 			left: 0;
 			top: 0;
 			width: 95.25cqw;
@@ -261,19 +301,20 @@ const rolls = collections.map((collection, i) => ({
 		}
 
 		/*
-		 * Solid letters standing a little off the fence: a drop shadow cast onto it (drop-shadow() rather than
-		 * text-shadow so the leaders get one too; inside the plane it falls in perspective), and a thin light edge
-		 * on the top left, which also keeps the black readable where the fence is in shadow.
+		 * Cream letters on the glass card, standing a little off it: a light drop shadow (drop-shadow() rather than
+		 * text-shadow so the leaders get one too; inside the plane it falls in perspective). Until 2026-11-30 they
+		 * were black with a light rim, straight on the fence, which was hard to read.
 		 */
 		.hero-stage {
-			--ink: #1d2021;
-			--ink-hover: var(--gb-yellow);
+			--ink: #ebdbb2;
+			--ink-hover: #d79921; /* gruvbox yellow: the fence keeps it until Phil revisits the hero */
 		}
 
 		.lifted {
+			position: relative;
 			color: var(--ink);
-			filter: drop-shadow(0.18cqw 0.24cqw 0.12cqw rgb(0 0 0 / 0.55));
-			text-shadow: -0.035em -0.035em 0 rgb(235 219 178 / 0.55);
+			font-weight: 450;
+			filter: drop-shadow(0.18cqw 0.24cqw 0.12cqw rgb(0 0 0 / 0.3));
 		}
 
 		/* On the lit lower half, below the vines */
@@ -286,7 +327,7 @@ const rolls = collections.map((collection, i) => ({
 			line-height: 1.22;
 		}
 
-		.fence .edge-print {
+		.fence .label {
 			margin: 0 0 0.6cqw;
 			font-size: 1.9cqw;
 			font-weight: 700;
@@ -373,13 +414,15 @@ const rolls = collections.map((collection, i) => ({
 				top: 0;
 				width: 95.25cqw;
 				height: 68.75cqw;
-				padding: 8.5cqw 0 0 5cqw;
+				/* The words' box spans the contents (5cqw to 67cqw on the plane), so centring puts the name in the
+				   middle of the top of the glass card */
+				padding: 8.5cqw calc(95.25cqw - 67cqw) 0 5cqw;
 				transform-origin: 0 47.5cqw;
 				transform: perspective(108.33cqw) rotateY(39deg);
 				pointer-events: none;
 				font-size: 7.4cqw;
 				line-height: 0.92;
-				text-align: left;
+				text-align: center;
 				text-shadow: none;
 				filter: drop-shadow(0.3cqw 0.4cqw 0.2cqw rgb(0 0 0 / 0.6));
 			}
@@ -391,7 +434,17 @@ const rolls = collections.map((collection, i) => ({
 				font-size: 3.9cqw;
 			}
 
-			.fence .edge-print {
+			/* The name is on the fence here, so the fence card reaches up behind it (the name starts 15cqw above
+			   the contents), and the name's own card goes */
+			.fence-card {
+				top: -17.5cqw;
+			}
+
+			.hero-title::before {
+				content: none;
+			}
+
+			.fence .label {
 				font-size: 2.3cqw;
 			}
 

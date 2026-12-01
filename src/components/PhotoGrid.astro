@@ -28,7 +28,7 @@ const frameName = (path: string) => path.split('/').pop()!.replace(/\.[^.]+$/, '
 		images.map((image) => (
 			<a
 				href={image.src.src}
-				class="photo-item glightbox group relative block mb-3 md:mb-4 break-inside-avoid overflow-hidden"
+				class="photo-item glightbox group relative block mb-3 md:mb-4 break-inside-avoid overflow-hidden rounded-[var(--radius-photo)]"
 				data-gallery="gallery1"
 				data-type="image"
 				data-collections={image.collections?.join(',') || ''}
@@ -47,12 +47,12 @@ const frameName = (path: string) => path.split('/').pop()!.replace(/\.[^.]+$/, '
 					alt={image.title || `Photograph ${image.path}`}
 				/>
 				<span
-					class="tile-caption edge-print !text-gb-fg pointer-events-none absolute inset-x-0 bottom-0 px-3 py-1.5
-							bg-[#161514]/90 truncate translate-y-full transition-transform duration-200
+					class="tile-caption label !text-gb-fg pointer-events-none absolute inset-x-0 bottom-0 px-3 py-1.5
+							bg-gb-bg/85 backdrop-blur-sm truncate translate-y-full transition-transform duration-200
 							group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
 					aria-hidden="true"
 				>
-					<span class="text-gb-yellow">▸</span> {frameName(image.path)}
+					{frameName(image.path)}
 				</span>
 			</a>
 		))
