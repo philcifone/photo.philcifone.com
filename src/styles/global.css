@@ -45,7 +45,7 @@
 
 		/* The top bar's height (SiteHeader.astro). Links that jump within a
 		   page stop below it. */
-		--bar: 52px;
+		--bar: 44px; /* the family bar; was 52px until 2026-12-01 */
 
 		/* Photographs read best on dark: the site stays dark whatever the
 		   system setting. */

@@ -10,9 +10,10 @@ interface Props {
 
 const { images } = Astro.props;
 
-// GLightbox reads "title: …; description: …"; titles are empty for now, so fall back to the file path
+// GLightbox reads "title: …; description: …". A photo with neither gets no caption at all (GLightbox drops the
+// caption box when both are empty); the file path is never shown (Phil, 2026-12-01).
 const lightboxData = (image: ImageType) =>
-	[`title: ${image.title || image.path}`, image.description && `description: ${image.description}`]
+	[image.title && `title: ${image.title}`, image.description && `description: ${image.description}`]
 		.filter(Boolean)
 		.join('; ');
 

@@ -23,9 +23,17 @@
 	background: rgba(29, 32, 33, 0.96);
 }
 
-/* Caption: the file path in mono, as a metadata line */
-.glightbox-clean .gslide-description {
-	background: var(--gb-bg);
+/* Caption (only for photos with a title or description in gallery.yaml). No box behind it, on any screen: while
+   swiping, the neighbouring slide's caption box slid past with its edge showing as a line on the backdrop
+   (2026-12-01). The second selector beats GLightbox's phone rule, a dark fade box over the foot of the screen;
+   a soft shadow under the words keeps them legible where they sit over a photo. */
+.glightbox-clean .gslide-description,
+.glightbox-mobile .glightbox-container .gslide-description {
+	background: transparent;
+}
+
+.glightbox-clean .gdesc-inner {
+	text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
 }
 
 .glightbox-clean .gdesc-inner {
